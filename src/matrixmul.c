@@ -13,12 +13,20 @@ void mat_print(Mat m){
     }
 }
 
-Mat matmul(Mat a,Mat b){
+Mat mat_zeros(size_t row, size_t col) {
+    return (Mat){
+        .row = row,
+        .col = col,
+        .data = calloc(row * col, sizeof(float))
+    };
+}
+
+void matmul(Mat a,Mat b, Mat c){
 
 }
 int main(){
-    Mat a = {.row = 2, .col = 2, .data = (float[]){1,2,3,4}};
-    Mat b = {.row = 2, .col = 2, .data = (float[]){0}};
+    Mat a = {.row = 2, .col = 2, .data = (float[.row * .col]){1,2,3,4}};
+    Mat b = mat_zeros(2, 2);
     mat_print(a);
     mat_print(b);
     return 0;
